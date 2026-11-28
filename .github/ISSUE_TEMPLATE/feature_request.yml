@@ -1,0 +1,45 @@
+name: Feature request
+description: Propose a metadata class, a report field, or a tooling improvement.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AnyPS4 is a read-only metadata inspector. Proposals that require
+        decrypting SELF containers, executing guest code, or linking/relocating
+        modules are out of scope by policy — see `docs/ARCHITECTURE.md`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing today
+      description: Which structure or report field do you need, and what do you use it for?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source for the layout
+      description: |
+        Every non-standard constant in this project must cite a public source.
+        Which documentation, standard or published ABI description defines the
+        layout you are asking about?
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Proposed report shape
+      description: Field names, value types, and whether the result should be marked experimental.
+      render: text
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints acknowledged
+      options:
+        - label: The proposal is read-only and executes no input code.
+          required: true
+        - label: The proposal does not require decrypting or unwrapping a SELF container.
+          required: true
+        - label: I can supply a synthetic fixture (built from public documentation) for the tests.
+          required: false

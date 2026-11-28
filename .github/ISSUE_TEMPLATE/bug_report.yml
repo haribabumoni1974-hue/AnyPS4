@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a defect in the inspector, the CLI, the GUI or the build.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do **not** attach copyrighted game data,
+        decrypted modules, leaked SDK material or third-party binaries. A
+        synthetic input from `anyps4-corpus` is enough to reproduce a parser bug.
+  - type: input
+    id: version
+    attributes:
+      label: AnyPS4 version
+      description: Output of `anyps4-inspect --version`
+      placeholder: AnyPS4 0.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Core parser (anyps4_core)
+        - CLI (anyps4-inspect)
+        - GUI (anyps4-qt)
+        - Tests
+        - Build / CMake
+        - Fuzzing tools
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The exact command, the exit code, and the observed output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: |
+        Minimal steps. For parser issues, say how the input was produced
+        (for example `anyps4-corpus corpus` and the seed name).
+      placeholder: |
+        1. cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DANYPS4_BUILD_QT=OFF
+        2. cmake --build build --config Release
+        3. .\build\Release\anyps4-inspect.exe corpus\<seed>
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS build, compiler, CMake version, Qt version (if the GUI is involved).
+      placeholder: |
+        Windows 11 10.0.26300 x64
+        MSVC 19.44.35229.0
+        CMake 3.31.6
+        Qt 6.12.1 msvc2022_64
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Build and usage questions
+    url: https://github.com/haribabumoni1974-hue/AnyPS4/blob/main/README.md
+    about: Build steps, CLI exit codes, GUI setup and the supported-feature matrix.
+  - name: Security and scope notes
+    url: https://github.com/haribabumoni1974-hue/AnyPS4/blob/main/docs/SECURITY.md
+    about: Read-only guarantees, reviewed hazards and the parser's untested areas.

@@ -1,0 +1,96 @@
+# ---------------------------------------------------------------------------
+# Build trees (CMake). Presets write into build/, configure examples use
+# build-qt/ and build-fuzz/, so every build-* directory is ignored.
+# ---------------------------------------------------------------------------
+/build/
+/build-*/
+/out/
+/dist/
+/_deps/
+/CMakeUserPresets.json
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+
+# ---------------------------------------------------------------------------
+# Visual Studio / MSBuild
+# ---------------------------------------------------------------------------
+.vs/
+.vscode/
+ipch/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.psess
+*.ncb
+*.sdf
+
+# ---------------------------------------------------------------------------
+# Compiler and linker output
+# ---------------------------------------------------------------------------
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.idb
+*.map
+*.res
+*.tlog
+
+# ---------------------------------------------------------------------------
+# Qt generated files
+# ---------------------------------------------------------------------------
+*_autogen/
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+.qmake.stash
+*.pro.user
+
+# ---------------------------------------------------------------------------
+# Fuzzing artifacts (corpora and crash inputs are generated, not committed;
+# reduced regression inputs belong in tests/ and are added deliberately)
+# ---------------------------------------------------------------------------
+/corpus/
+/fuzz-corpus/
+/artifacts/
+crash-*
+leak-*
+timeout-*
+oom-*
+slow-unit-*
+
+# ---------------------------------------------------------------------------
+# Python helpers (documented tooling only; no build dependency)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---------------------------------------------------------------------------
+# OS and editor noise
+# ---------------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
