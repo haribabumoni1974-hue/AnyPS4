@@ -12,7 +12,9 @@ permissions:
 jobs:
   windows-msvc:
     name: Windows x64 / MSVC
-    runs-on: windows-latest
+    # Pinned to the image that carries the Visual Studio 2022 toolset this
+    # project is verified against; windows-latest has moved to a newer MSVC.
+    runs-on: windows-2022
 
     steps:
       - name: Checkout
